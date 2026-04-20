@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SportSpot — Bangalore's Sports Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#080810;--bg2:#0f0f1a;--bg3:#161624;--bg4:#1e1e30;--bg5:#252540;
+  --acc:#7b5cf6;--acc2:#a78bfa;--acc3:#4c35b5;--acc4:rgba(123,92,246,.15);
+  --grn:#10d67c;--grn2:rgba(16,214,124,.12);
+  --red:#f43f5e;--red2:rgba(244,63,94,.12);
+  --amb:#f59e0b;--amb2:rgba(245,158,11,.12);
+  --sky:#22d3ee;--sky2:rgba(34,211,238,.12);
+  --txt:#ede9ff;--txt2:#9590b0;--txt3:#4a4768;
+  --brd:rgba(255,255,255,.07);--brd2:rgba(255,255,255,.12);--brd3:rgba(123,92,246,.3);
+  --r:16px;--r2:12px;--r3:24px;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+  --transition:all .2s cubic-bezier(.4,0,.2,1);
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+  --glow:0 0 40px rgba(123,92,246,.2);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--font-body);color:var(--txt);font-size:16px;line-height:1.5}
+
+/* ── APP SHELL ── */
+#app{
+  width:100%;max-width:430px;height:100dvh;
+  margin:0 auto;
+  background:var(--bg2);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+@media(min-width:500px){
+  body{background:linear-gradient(135deg,#050508,#080812,#050508);display:flex;align-items:center;justify-content:center;height:100vh}
+  #app{border-radius:36px;border:1px solid var(--brd2);box-shadow:var(--shadow),var(--glow);height:min(900px,95dvh)}
+}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;height:100%;position:absolute;inset:0;background:var(--bg2);animation:fadeIn .22s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+/* ── STATUS BAR ── */
+.sbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+.sbar-time{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--txt)}
+.sbar-r{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--txt2)}
+
+/* ── SCROLLABLE BODY ── */
+.sbody{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.sbody::-webkit-scrollbar{width:0}
+.pad{padding:0 20px}
+
+/* ── TAB BAR ── */
+.tabbar{height:76px;background:var(--bg3);border-top:1px solid var(--brd);display:flex;align-items:center;justify-content:space-around;padding:0 8px 8px;flex-shrink:0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 14px;cursor:pointer;border-radius:14px;transition:var(--transition);flex:1;position:relative}
+.tab:hover,.tab:active{background:var(--acc4)}
+.tab .ti{font-size:22px;transition:var(--transition)}
+.tab .tl{font-size:10px;color:var(--txt3);font-weight:500;letter-spacing:.02em;transition:var(--transition)}
+.tab.on .tl{color:var(--acc2)}
+.tab.on .ti{filter:drop-shadow(0 0 6px rgba(167,139,250,.6))}
+.tab-dot{width:5px;height:5px;background:var(--red);border-radius:50%;position:absolute;top:6px;right:14px}
+
+/* ── HEADER ── */
+.hdr{display:flex;align-items:center;gap:12px;padding:8px 20px 12px;flex-shrink:0}
+.hdr-title{font-family:var(--font-head);font-size:18px;font-weight:700}
+.hdr-sub{font-size:13px;color:var(--txt2)}
+.back{width:38px;height:38px;background:var(--bg3);border:1px solid var(--brd);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;transition:var(--transition)}
+.back:hover,.back:active{background:var(--bg4);border-color:var(--brd2);transform:scale(.96)}
+.icon-btn{width:38px;height:38px;background:var(--bg3);border:1px solid var(--brd);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;transition:var(--transition);position:relative}
+.icon-btn:hover,.icon-btn:active{background:var(--bg4);border-color:var(--brd2)}
+
+/* ── BUTTONS ── */
+.btn{border:none;border-radius:var(--r2);padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer;width:100%;transition:var(--transition);font-family:var(--font-body)}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:linear-gradient(135deg,var(--acc),var(--acc3));color:#fff}
+.btn-pri:hover{opacity:.9;box-shadow:0 4px 20px rgba(123,92,246,.4)}
+.btn-sec{background:var(--bg3);color:var(--txt);border:1px solid var(--brd2)}
+.btn-sec:hover,.btn-sec:active{background:var(--bg4);border-color:var(--acc)}
+.btn-ghost{background:transparent;color:var(--acc2);border:1px solid var(--brd3);font-size:13px;padding:9px 16px;width:auto}
+.btn-ghost:hover{background:var(--acc4)}
+.btn-sm{padding:8px 14px;font-size:13px;width:auto;border-radius:10px}
+.btn-icon{width:38px;height:38px;padding:0;border-radius:12px}
+
+/* ── CARDS ── */
+.card{background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r);padding:16px;transition:var(--transition)}
+.card:hover{border-color:var(--brd2)}
+.card-click{cursor:pointer}
+.card-click:hover{background:var(--bg4);border-color:var(--brd2)}
+.card-click:active{transform:scale(.99)}
+.card-acc{background:var(--acc4);border-color:var(--brd3)}
+
+/* ── PILLS / CHIPS ── */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--brd2);color:var(--txt2);background:var(--bg3);white-space:nowrap;transition:var(--transition);flex-shrink:0}
+.pill:hover{border-color:var(--acc);color:var(--acc2);background:var(--acc4)}
+.pill.on{background:var(--acc4);border-color:var(--acc);color:var(--acc2)}
+.sport-chip{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 8px;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);cursor:pointer;transition:var(--transition);flex-shrink:0}
+.sport-chip:hover,.sport-chip:active{border-color:var(--acc);background:var(--acc4)}
+.sport-chip.on{border-color:var(--acc);background:var(--acc4)}
+.sport-chip .si{font-size:22px}
+.sport-chip .sl{font-size:10px;color:var(--txt2);font-weight:500;white-space:nowrap}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:600;letter-spacing:.01em}
+.tag-grn{background:var(--grn2);color:var(--grn)}
+.tag-red{background:var(--red2);color:var(--red)}
+.tag-amb{background:var(--amb2);color:var(--amb)}
+.tag-acc{background:var(--acc4);color:var(--acc2);border:1px solid var(--brd3)}
+.tag-sky{background:var(--sky2);color:var(--sky)}
+
+/* ── FORM ── */
+.input{background:var(--bg3);border:1px solid var(--brd2);border-radius:var(--r2);padding:13px 16px;font-size:14px;color:var(--txt);width:100%;outline:none;font-family:var(--font-body);transition:var(--transition)}
+.input:focus{border-color:var(--acc);background:var(--bg4)}
+.label{font-size:12px;color:var(--txt2);margin-bottom:7px;font-weight:500}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--brd);margin:14px 0}
+
+/* ── AVATAR ── */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+
+/* ── PROGRESS ── */
+.prog{height:5px;background:var(--bg5);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:3px;transition:width .4s ease}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.sec-hdr h2{font-family:var(--font-head);font-size:15px;font-weight:700}
+.sec-hdr a{font-size:13px;color:var(--acc2);cursor:pointer;transition:var(--transition)}
+.sec-hdr a:hover{color:var(--acc)}
+
+/* ── HORIZONTAL SCROLL ROW ── */
+.hscroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hscroll::-webkit-scrollbar{display:none}
+
+/* ── SLOT BUTTONS ── */
+.slot{padding:11px 0;border:1px solid var(--brd2);border-radius:var(--r2);text-align:center;font-size:12px;font-weight:500;cursor:pointer;color:var(--txt2);background:var(--bg3);transition:var(--transition)}
+.slot:hover{border-color:var(--acc);color:var(--acc2);background:var(--acc4)}
+.slot.sel{background:var(--acc4);border-color:var(--acc);color:var(--acc2)}
+.slot.full{opacity:.35;cursor:default;text-decoration:line-through}
+.slot.full:hover{border-color:var(--brd2);background:var(--bg3);color:var(--txt2)}
+
+/* ── CHAT BUBBLES ── */
+.bubble{padding:11px 15px;border-radius:16px;font-size:13px;max-width:82%;line-height:1.6}
+.bubble-out{background:rgba(123,92,246,.22);border:1px solid rgba(123,92,246,.3);color:var(--txt);align-self:flex-end;border-bottom-right-radius:4px}
+.bubble-in{background:var(--bg3);border:1px solid var(--brd);color:var(--txt2);align-self:flex-start;border-bottom-left-radius:4px}
+
+/* ── VENUE HERO ── */
+.venue-hero{width:100%;height:190px;background:linear-gradient(160deg,#1a0e3a,#0e1a3a,#0e2a1a);display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;flex-shrink:0;overflow:hidden}
+.venue-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(123,92,246,.3),transparent 70%)}
+.venue-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,var(--bg2))}
+
+/* ── EVENT BANNER ── */
+.ev-banner{width:100%;height:140px;border-radius:var(--r);background:linear-gradient(135deg,#1a0e2e,#0e1a2e);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;flex-shrink:0}
+.ev-banner-emoji{position:absolute;top:10px;right:14px;font-size:52px;opacity:.45}
+.ev-banner-shine{position:absolute;top:-40%;right:-10%;width:200px;height:200px;background:radial-gradient(circle,rgba(123,92,246,.25),transparent 70%)}
+
+/* ── OVERLAY / MODAL ── */
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:100;animation:fadeIn .15s ease}
+.overlay-sheet{background:var(--bg3);border-radius:var(--r) var(--r) 0 0;width:100%;padding:24px 20px 36px;animation:slideUp .2s ease;border-top:1px solid var(--brd2)}
+
+/* ── GRADIENT TEXT ── */
+.grad-txt{background:linear-gradient(135deg,#fff 30%,var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── NOTIFICATION DOT ── */
+.ndot{position:absolute;top:2px;right:2px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--bg2)}
+
+/* ── WALLET CARD ── */
+.wallet-card{background:linear-gradient(135deg,rgba(123,92,246,.25),rgba(34,211,238,.12));border:1px solid var(--brd3);border-radius:var(--r);padding:18px}
+
+/* ── ONBOARDING ── */
+.ob-dot{width:8px;height:8px;border-radius:4px;background:var(--brd2);transition:var(--transition)}
+.ob-dot.on{width:22px;background:var(--acc)}
+
+/* ── MAP MOCK ── */
+.map-wrap{width:100%;height:170px;border-radius:var(--r);overflow:hidden;background:#0a120a;position:relative}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.map-road-h{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.07)}
+.map-road-v{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.07)}
+.map-pin{position:absolute;font-size:22px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));cursor:pointer;transition:var(--transition)}
+.map-pin:hover{transform:scale(1.2)}
+.map-pin-pulse{position:absolute;width:20px;height:20px;background:rgba(123,92,246,.4);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.8);opacity:0}}
+
+/* ── SUCCESS ANIMATION ── */
+.success-ring{width:88px;height:88px;border-radius:50%;background:var(--grn2);border:2px solid var(--grn);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 20px;animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+
+/* ── SCROLLABLE TABS ── */
+.tab-row{display:flex;background:var(--bg3);border-radius:var(--r2);padding:4px;margin-bottom:16px}
+.tab-row-item{flex:1;text-align:center;padding:9px;border-radius:10px;font-size:13px;color:var(--txt2);cursor:pointer;transition:var(--transition)}
+.tab-row-item.on{background:rgba(123,92,246,.2);color:var(--acc2);font-weight:600}
+
+/* ── RATING STARS ── */
+.stars{color:var(--amb);font-size:13px;letter-spacing:1px}
+
+/* ── BOTTOM SAFE AREA ── */
+.safe-bottom{height:env(safe-area-inset-bottom,8px)}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 01 — SPLASH / ONBOARDING
+═══════════════════════════════════════════════════════════ -->
+<div class="screen active" id="s-splash" style="background:linear-gradient(170deg,#0a0614 0%,#080810 60%,#050a14 100%);justify-content:center;align-items:center">
+  <div style="position:absolute;top:15%;left:-10%;width:320px;height:320px;background:radial-gradient(circle,rgba(123,92,246,.18),transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:10%;right:-10%;width:280px;height:280px;background:radial-gradient(circle,rgba(34,211,238,.1),transparent 70%);pointer-events:none"></div>
+  <div style="text-align:center;padding:40px 32px;width:100%;animation:slideUp .5s ease">
+    <div style="font-size:72px;margin-bottom:20px;animation:popIn .6s ease .2s both">🏟️</div>
+    <div style="font-family:var(--font-head);font-size:42px;font-weight:800;line-height:1;margin-bottom:10px" class="grad-txt">SportSpot</div>
+    <div style="font-size:15px;color:var(--txt2);margin-bottom:50px;letter-spacing:.04em">Bangalore's #1 sports hub ⚡</div>
+    <div style="display:flex;justify-content:center;gap:14px;margin-bottom:44px">
+      <span style="font-size:30px;animation:popIn .4s ease .3s both;display:inline-block">🏸</span>
+      <span style="font-size:30px;animation:popIn .4s ease .4s both;display:inline-block">⚽</span>
+      <span style="font-size:30px;animation:popIn .4s ease .5s both;display:inline-block">🏊</span>
+      <span style="font-size:30px;animation:popIn .4s ease .6s both;display:inline-block">🎾</span>
+      <span style="font-size:30px;animation:popIn .4s ease .7s both;display:inline-block">🏏</span>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-signup')" style="margin-bottom:12px;font-family:var(--font-head);letter-spacing:.04em">Get Started 🚀</button>
+    <div style="font-size:14px;color:var(--txt2)">Already playing? <span style="color:var(--acc2);cursor:pointer" onclick="go('s-home')">Sign In</span></div>
+  </div>
+  <div style="position:absolute;bottom:36px;display:flex;gap:7px">
+    <div class="ob-dot on"></div>
+    <div class="ob-dot"></div>
+    <div class="ob-dot"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 02 — SIGN UP
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-signup">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="sbody pad" style="padding-top:8px;padding-bottom:24px">
+    <div style="margin-bottom:28px">
+      <div style="font-family:var(--font-head);font-size:26px;font-weight:800;margin-bottom:6px">Create Account ✨</div>
+      <div style="font-size:14px;color:var(--txt2)">Join 50,000+ players in Bangalore</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+      <div class="card card-click" style="display:flex;align-items:center;gap:8px;justify-content:center;padding:13px">
+        <span style="font-size:18px">🔵</span><span style="font-size:13px;font-weight:500">Google</span>
+      </div>
+      <div class="card card-click" style="display:flex;align-items:center;gap:8px;justify-content:center;padding:13px">
+        <span style="font-size:18px">📱</span><span style="font-size:13px;font-weight:500">Phone OTP</span>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--txt3);margin-bottom:18px">— or sign up with email —</div>
+    <div style="display:flex;flex-direction:column;gap:13px;margin-bottom:18px">
+      <div><div class="label">Full Name</div><div class="input" contenteditable="false">Rahul Sharma</div></div>
+      <div><div class="label">Email Address</div><div class="input" contenteditable="false"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2a584b425f466a4d474b434604494547">[email&#160;protected]</a></div></div>
+      <div>
+        <div class="label">Your City / Locality</div>
+        <div class="input" style="color:var(--txt)">Indiranagar, Bangalore 📍</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:10px">I am a…</div>
+        <div style="display:flex;gap:8px">
+          <div class="pill on" onclick="togglePill(this,true)">🏃 Player</div>
+          <div class="pill" onclick="togglePill(this)">🎓 Trainer</div>
+          <div class="pill" onclick="togglePill(this)">🏢 Venue</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-prefs')" style="margin-bottom:10px">Continue →</button>
+    <div style="font-size:11px;color:var(--txt3);text-align:center">By continuing you agree to our Terms &amp; Privacy Policy</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 03 — SPORT PREFERENCES
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-prefs">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div style="padding:0 20px 12px;flex-shrink:0">
+    <div style="font-size:11px;color:var(--txt3);font-weight:600;margin-bottom:7px;letter-spacing:.08em">STEP 2 OF 2</div>
+    <div class="prog" style="margin-bottom:20px"><div class="prog-fill" style="width:100%"></div></div>
+    <div style="font-family:var(--font-head);font-size:24px;font-weight:800;margin-bottom:5px">Pick your sports 🏆</div>
+    <div style="font-size:14px;color:var(--txt2);margin-bottom:16px">Select all you enjoy — beginners very welcome!</div>
+    <div class="label" style="margin-bottom:8px">Your current level</div>
+    <div style="display:flex;gap:8px;margin-bottom:6px">
+      <div class="pill on" onclick="togglePill(this,true)">🌱 Beginner</div>
+      <div class="pill" onclick="togglePill(this)">⚡ Intermediate</div>
+      <div class="pill" onclick="togglePill(this)">🔥 Pro</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;margin-top:12px" id="pref-sport-chips">
+      <div class="sport-chip on"><span class="si">🏸</span><span class="sl">Badminton</span></div>
+      <div class="sport-chip"><span class="si">⚽</span><span class="sl">Football</span></div>
+      <div class="sport-chip on"><span class="si">🏊</span><span class="sl">Swimming</span></div>
+      <div class="sport-chip"><span class="si">🎾</span><span class="sl">Tennis</span></div>
+      <div class="sport-chip on"><span class="si">🏏</span><span class="sl">Cricket</span></div>
+      <div class="sport-chip"><span class="si">🏒</span><span class="sl">Hockey</span></div>
+      <div class="sport-chip"><span class="si">🏀</span><span class="sl">Basketball</span></div>
+      <div class="sport-chip"><span class="si">🥊</span><span class="sl">Boxing</span></div>
+      <div class="sport-chip"><span class="si">🧘</span><span class="sl">Yoga</span></div>
+      <div class="sport-chip"><span class="si">🚴</span><span class="sl">Cycling</span></div>
+      <div class="sport-chip on"><span class="si">🏋️</span><span class="sl">Gym</span></div>
+      <div class="sport-chip"><span class="si">🏓</span><span class="sl">Table Tennis</span></div>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-home')">Enter SportSpot 🎉</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 04 — HOME FEED
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-home">
+  <div class="sbar">
+    <div>
+      <div style="font-size:12px;color:var(--txt2)">📍 Indiranagar</div>
+      <div style="font-family:var(--font-head);font-size:18px;font-weight:700">Good morning, Rahul 👋</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="icon-btn" onclick=""><span>🔔</span><div class="ndot"></div></div>
+      <div class="av" style="width:38px;height:38px;background:var(--acc4);color:var(--acc2);font-size:14px;font-weight:700;border:2px solid var(--brd3);cursor:pointer" onclick="go('s-profile')">R</div>
+    </div>
+  </div>
+  <div class="sbody" style="padding:0 0 12px">
+    <!-- Quick Book Hero -->
+    <div onclick="go('s-explore')" style="margin:4px 20px 20px;background:linear-gradient(135deg,rgba(123,92,246,.3),rgba(34,211,238,.12));border:1px solid var(--brd3);border-radius:var(--r);padding:18px;cursor:pointer;transition:var(--transition)" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">
+      <div style="font-size:11px;font-weight:700;color:var(--acc2);letter-spacing:.08em;margin-bottom:5px">⚡ QUICK BOOK</div>
+      <div style="font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:10px">Find &amp; book in 60 seconds</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="tag tag-acc">🏸 Badminton near you</span>
+        <span class="tag tag-sky">Available now</span>
+      </div>
+    </div>
+    <!-- Sport filter -->
+    <div class="hscroll" style="padding:0 20px 4px;margin-bottom:22px" id="home-sport-chips">
+      <div class="sport-chip on"><span class="si">🏸</span><span class="sl">Badminton</span></div>
+      <div class="sport-chip"><span class="si">⚽</span><span class="sl">Football</span></div>
+      <div class="sport-chip"><span class="si">🏊</span><span class="sl">Swimming</span></div>
+      <div class="sport-chip"><span class="si">🎾</span><span class="sl">Tennis</span></div>
+      <div class="sport-chip"><span class="si">🏏</span><span class="sl">Cricket</span></div>
+      <div class="sport-chip"><span class="si">🏒</span><span class="sl">Hockey</span></div>
+    </div>
+    <!-- Nearby Venues -->
+    <div class="sec-hdr pad"><h2>📍 Nearby Venues</h2><a onclick="go('s-explore')">See all</a></div>
+    <div class="hscroll" style="padding:0 20px 4px;margin-bottom:22px">
+      <div class="card card-click" onclick="go('s-venue')" style="min-width:200px;padding:14px">
+        <div style="font-size:36px;text-align:center;padding:10px 0;background:var(--bg4);border-radius:10px;margin-bottom:10px">🏸</div>
+        <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:3px">Koramangala Sports</div>
+        <div style="font-size:12px;color:var(--txt2);margin-bottom:8px">📍 2.1 km • Koramangala</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="tag tag-grn">Open Now</span>
+          <span style="font-family:var(--font-head);font-size:14px;font-weight:700">₹350/hr</span>
+        </div>
+      </div>
+      <div class="card card-click" style="min-width:200px;padding:14px">
+        <div style="font-size:36px;text-align:center;padding:10px 0;background:var(--bg4);border-radius:10px;margin-bottom:10px">🎾</div>
+        <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:3px">Indiranagar Club</div>
+        <div style="font-size:12px;color:var(--txt2);margin-bottom:8px">📍 0.8 km • Indiranagar</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="tag tag-grn">Open Now</span>
+          <span style="font-family:var(--font-head);font-size:14px;font-weight:700">₹500/hr</span>
+        </div>
+      </div>
+      <div class="card card-click" style="min-width:200px;padding:14px">
+        <div style="font-size:36px;text-align:center;padding:10px 0;background:var(--bg4);border-radius:10px;margin-bottom:10px">🏊</div>
+        <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:3px">HSR Aquatics</div>
+        <div style="font-size:12px;color:var(--txt2);margin-bottom:8px">📍 3.5 km • HSR Layout</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="tag tag-amb">Opens 6am</span>
+          <span style="font-family:var(--font-head);font-size:14px;font-weight:700">₹250/hr</span>
+        </div>
+      </div>
+    </div>
+    <!-- Events -->
+    <div class="sec-hdr pad"><h2>🎟️ Upcoming Events</h2><a onclick="go('s-events')">See all</a></div>
+    <div onclick="go('s-eventdetail')" class="card card-click" style="margin:0 20px 22px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="font-size:44px">🏸</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:3px">Beginner Badminton Tourney</div>
+          <div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📅 Sat, Mar 22 • 7:00 AM</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="tag tag-acc">Free Entry</span>
+            <span class="tag tag-grn">12 spots left</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Community -->
+    <div class="sec-hdr pad"><h2>👥 Your Communities</h2><a onclick="go('s-community')">Explore</a></div>
+    <div class="hscroll" style="padding:0 20px 4px">
+      <div class="card card-click" onclick="go('s-chat')" style="min-width:140px;text-align:center;padding:16px">
+        <div style="font-size:26px;margin-bottom:7px">🏸</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">BLR Shuttlers</div>
+        <div style="font-size:11px;color:var(--txt2)">1.2k members</div>
+      </div>
+      <div class="card card-click" style="min-width:140px;text-align:center;padding:16px">
+        <div style="font-size:26px;margin-bottom:7px">⚽</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Korama FC</div>
+        <div style="font-size:11px;color:var(--txt2)">843 members</div>
+      </div>
+      <div class="card card-click" onclick="go('s-community')" style="min-width:140px;text-align:center;padding:16px;border-style:dashed">
+        <div style="font-size:26px;margin-bottom:7px">➕</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Discover more</div>
+        <div style="font-size:11px;color:var(--txt2)">50+ groups</div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on" onclick="go('s-home')"><span class="ti">🏠</span><span class="tl">Home</span></div>
+    <div class="tab" onclick="go('s-explore')"><span class="ti">🔍</span><span class="tl">Explore</span></div>
+    <div class="tab" onclick="go('s-events')"><span class="ti">🎟️</span><span class="tl">Events</span></div>
+    <div class="tab" onclick="go('s-community')"><span class="ti">👥</span><span class="tl">Community</span></div>
+    <div class="tab" onclick="go('s-bookings')"><span class="ti">📋</span><span class="tl">My Bookings</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 05 — EXPLORE / SEARCH
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-explore">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div style="padding:0 20px 12px;flex-shrink:0">
+    <div style="font-family:var(--font-head);font-size:22px;font-weight:800;margin-bottom:12px">Explore 🗺️</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <div style="flex:1;background:var(--bg3);border:1px solid var(--brd2);border-radius:var(--r2);padding:11px 15px;display:flex;align-items:center;gap:8px;cursor:text">
+        <span>🔍</span><span style="font-size:14px;color:var(--txt3)">Search venues, sports, trainers…</span>
+      </div>
+      <div class="icon-btn" onclick="go('s-filter')">⚙️</div>
+    </div>
+    <div class="hscroll" style="padding-bottom:4px">
+      <div class="pill on" onclick="togglePill(this,true)">All</div>
+      <div class="pill" onclick="togglePill(this)">🏸 Badminton</div>
+      <div class="pill" onclick="togglePill(this)">⚽ Football</div>
+      <div class="pill" onclick="togglePill(this)">🏊 Swimming</div>
+      <div class="pill" onclick="togglePill(this)">🎾 Tennis</div>
+      <div class="pill" onclick="togglePill(this)">🏏 Cricket</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <!-- Map -->
+    <div class="map-wrap" style="margin-bottom:16px">
+      <div class="map-grid"></div>
+      <div class="map-road-h" style="top:35%"></div>
+      <div class="map-road-h" style="top:65%"></div>
+      <div class="map-road-v" style="left:30%"></div>
+      <div class="map-road-v" style="left:65%"></div>
+      <div class="map-pin-pulse" style="top:32%;left:28%;margin:-10px 0 0 -10px"></div>
+      <div class="map-pin" style="top:22%;left:22%" onclick="go('s-venue')">📍</div>
+      <div class="map-pin" style="top:50%;left:52%" onclick="go('s-venue')">📍</div>
+      <div class="map-pin" style="top:35%;left:72%" onclick="go('s-venue')">📍</div>
+      <div style="position:absolute;top:8px;right:8px;background:var(--bg3);border:1px solid var(--brd);border-radius:9px;padding:6px 11px;font-size:12px;color:var(--txt2);cursor:pointer">📋 List view</div>
+      <div style="position:absolute;bottom:8px;left:8px;background:rgba(123,92,246,.85);border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700;color:#fff">12 venues nearby</div>
+    </div>
+    <!-- Locality -->
+    <div style="font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:9px">FILTER BY LOCALITY</div>
+    <div class="hscroll" style="margin-bottom:18px">
+      <div class="pill on" onclick="togglePill(this,true)">📍 Indiranagar</div>
+      <div class="pill" onclick="togglePill(this)">Koramangala</div>
+      <div class="pill" onclick="togglePill(this)">HSR Layout</div>
+      <div class="pill" onclick="togglePill(this)">Whitefield</div>
+      <div class="pill" onclick="togglePill(this)">Jayanagar</div>
+      <div class="pill" onclick="togglePill(this)">JP Nagar</div>
+    </div>
+    <div class="sec-hdr"><h2>12 venues found</h2><a onclick="go('s-filter')">Filters ⚙️</a></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card card-click" onclick="go('s-venue')">
+        <div style="display:flex;gap:12px">
+          <div style="font-size:38px;background:var(--bg4);border-radius:10px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏸</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Koramangala Sports Complex</div>
+              <span style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--acc2)">₹350/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📍 2.1 km • Koramangala</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <span class="tag tag-grn">Open</span>
+              <span class="stars">★★★★★</span>
+              <span style="font-size:11px;color:var(--txt3)">(124)</span>
+              <span class="tag tag-sky">4 courts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-click" onclick="go('s-venue')">
+        <div style="display:flex;gap:12px">
+          <div style="font-size:38px;background:var(--bg4);border-radius:10px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🎾</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Indiranagar Lawn Club</div>
+              <span style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--acc2)">₹500/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📍 0.8 km • Indiranagar</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="tag tag-grn">Open</span>
+              <span class="stars">★★★★☆</span>
+              <span style="font-size:11px;color:var(--txt3)">(89)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-click" onclick="go('s-noSlots')">
+        <div style="display:flex;gap:12px">
+          <div style="font-size:38px;background:var(--bg4);border-radius:10px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏊</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">HSR Aquatic Centre</div>
+              <span style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--acc2)">₹250/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📍 3.5 km • HSR Layout</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="tag tag-red">Fully Booked</span>
+              <span class="stars">★★★★☆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-click" onclick="go('s-venue')">
+        <div style="display:flex;gap:12px">
+          <div style="font-size:38px;background:var(--bg4);border-radius:10px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0">⚽</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Bangalore Football Ground</div>
+              <span style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--acc2)">₹1200/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📍 4.2 km • Koramangala</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="tag tag-grn">Open</span>
+              <span class="stars">★★★★★</span>
+              <span style="font-size:11px;color:var(--txt3)">(56)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" onclick="go('s-home')"><span class="ti">🏠</span><span class="tl">Home</span></div>
+    <div class="tab on" onclick="go('s-explore')"><span class="ti">🔍</span><span class="tl">Explore</span></div>
+    <div class="tab" onclick="go('s-events')"><span class="ti">🎟️</span><span class="tl">Events</span></div>
+    <div class="tab" onclick="go('s-community')"><span class="ti">👥</span><span class="tl">Community</span></div>
+    <div class="tab" onclick="go('s-bookings')"><span class="ti">📋</span><span class="tl">My Bookings</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 06 — FILTER SHEET
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-filter">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-explore')">←</div>
+    <div><div class="hdr-title">Filters ⚙️</div></div>
+    <div style="margin-left:auto;font-size:13px;color:var(--red);cursor:pointer">Clear all</div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px">SPORT</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <div class="pill on" onclick="this.classList.toggle('on')">🏸 Badminton</div>
+        <div class="pill" onclick="this.classList.toggle('on')">⚽ Football</div>
+        <div class="pill on" onclick="this.classList.toggle('on')">🏊 Swimming</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🎾 Tennis</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🏏 Cricket</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🏋️ Gym</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🧘 Yoga</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🏒 Hockey</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px">PRICE RANGE / HR</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <span style="font-size:13px;color:var(--txt2)">₹0</span>
+        <span style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--acc2)">₹200 – ₹800</span>
+        <span style="font-size:13px;color:var(--txt2)">₹2000+</span>
+      </div>
+      <div style="height:4px;background:var(--bg5);border-radius:2px;position:relative">
+        <div style="position:absolute;left:12%;right:28%;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px"></div>
+        <div style="position:absolute;left:12%;width:14px;height:14px;background:var(--acc2);border-radius:50%;top:-5px;cursor:pointer;transition:var(--transition)" onmousedown="this.style.transform='scale(1.2)'" onmouseup="this.style.transform=''"></div>
+        <div style="position:absolute;right:28%;width:14px;height:14px;background:var(--acc2);border-radius:50%;top:-5px;cursor:pointer;transition:var(--transition)" onmousedown="this.style.transform='scale(1.2)'" onmouseup="this.style.transform=''"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px">DISTANCE</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill on" onclick="togglePill(this,true)">Within 2km</div>
+        <div class="pill" onclick="togglePill(this)">5 km</div>
+        <div class="pill" onclick="togglePill(this)">10 km</div>
+        <div class="pill" onclick="togglePill(this)">Any</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px">AVAILABILITY</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill on" onclick="this.classList.toggle('on')">Today</div>
+        <div class="pill" onclick="this.classList.toggle('on')">Tomorrow</div>
+        <div class="pill" onclick="this.classList.toggle('on')">This Weekend</div>
+        <div class="pill" onclick="this.classList.toggle('on')">Morning 🌅</div>
+        <div class="pill" onclick="this.classList.toggle('on')">Evening 🌆</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px">AMENITIES</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill on" onclick="this.classList.toggle('on')">🅿️ Parking</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🚿 Showers</div>
+        <div class="pill on" onclick="this.classList.toggle('on')">💡 Floodlights</div>
+        <div class="pill" onclick="this.classList.toggle('on')">🥤 Café</div>
+        <div class="pill" onclick="this.classList.toggle('on')">👟 Equipment</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:24px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px">MINIMUM RATING</div>
+      <div style="display:flex;gap:8px">
+        <div class="pill on" onclick="togglePill(this,true)">⭐ 4.5+</div>
+        <div class="pill" onclick="togglePill(this)">4.0+</div>
+        <div class="pill" onclick="togglePill(this)">Any</div>
+      </div>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-explore')">Apply Filters — 12 results</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 07 — VENUE DETAIL
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-venue">
+  <div style="position:relative;flex-shrink:0">
+    <div class="venue-hero"><span style="position:relative;z-index:1">🏸</span></div>
+    <div style="position:absolute;top:50px;left:16px;display:flex;gap:8px;z-index:2">
+      <div class="back" onclick="go('s-explore')" style="background:rgba(8,8,16,.7);border-color:rgba(255,255,255,.15)">←</div>
+    </div>
+    <div style="position:absolute;top:50px;right:16px;display:flex;gap:8px;z-index:2">
+      <div class="icon-btn" style="background:rgba(8,8,16,.7);border-color:rgba(255,255,255,.15)" id="fav-btn" onclick="toggleFav()">♡</div>
+      <div class="icon-btn" style="background:rgba(8,8,16,.7);border-color:rgba(255,255,255,.15)">⤴</div>
+    </div>
+    <div style="position:absolute;bottom:14px;left:18px;right:18px;z-index:2">
+      <span class="tag tag-grn">● Open Now • Closes 11:00 PM</span>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="margin:14px 0 16px">
+      <div style="font-family:var(--font-head);font-size:20px;font-weight:800;margin-bottom:5px">Koramangala Sports Complex 🏸</div>
+      <div style="font-size:13px;color:var(--txt2);margin-bottom:9px">📍 12, 5th Block, Koramangala · 2.1 km away</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="stars" style="font-size:16px">★★★★★</span>
+        <span style="font-family:var(--font-head);font-size:14px;font-weight:700">4.8</span>
+        <span style="font-size:12px;color:var(--txt2)">(124 reviews)</span>
+        <span class="tag tag-sky">🏸 4 Courts</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="card" style="text-align:center;padding:12px"><div style="font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--acc2)">₹350</div><div style="font-size:11px;color:var(--txt2)">per hour</div></div>
+      <div class="card" style="text-align:center;padding:12px"><div style="font-family:var(--font-head);font-size:20px;font-weight:700">10 min</div><div style="font-size:11px;color:var(--txt2)">avg walk</div></div>
+      <div class="card" style="text-align:center;padding:12px"><div style="font-size:20px">🅿️ ✓</div><div style="font-size:11px;color:var(--txt2)">Free parking</div></div>
+      <div class="card" style="text-align:center;padding:12px"><div style="font-size:20px">💡 ✓</div><div style="font-size:11px;color:var(--txt2)">Floodlights</div></div>
+    </div>
+    <div class="div"></div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">Amenities</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <div class="pill" style="cursor:default">🚿 Changing rooms</div>
+        <div class="pill" style="cursor:default">🥤 Canteen</div>
+        <div class="pill" style="cursor:default">👟 Equipment rental</div>
+        <div class="pill" style="cursor:default">📶 Free WiFi</div>
+      </div>
+    </div>
+    <div onclick="go('s-trainers')" class="card card-click card-acc" style="margin-bottom:16px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px">🎓 Trainers at this venue</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="av" style="width:42px;height:42px;background:var(--acc4);color:var(--acc2);font-size:16px;border:1px solid var(--brd3)">AK</div>
+        <div>
+          <div style="font-size:13px;font-weight:600">Arjun Kumar</div>
+          <div style="font-size:12px;color:var(--txt2)">Badminton Coach · ★4.9 · ₹800/hr</div>
+        </div>
+        <div class="btn btn-ghost btn-sm" style="margin-left:auto;white-space:nowrap">View →</div>
+      </div>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-slots')" style="margin-bottom:10px">Book a Slot ⚡</button>
+    <button class="btn btn-sec" onclick="go('s-noSlots')">Check all availability</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 08 — SLOT PICKER
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-slots">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-venue')">←</div>
+    <div><div class="hdr-title">Pick a Slot 📅</div><div class="hdr-sub">Koramangala Sports Complex</div></div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="margin-bottom:18px">
+      <div style="font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:10px">SELECT DATE</div>
+      <div class="hscroll">
+        <div onclick="selectDate(this)" class="date-chip on" style="display:flex;flex-direction:column;align-items:center;padding:10px 14px;border-radius:var(--r2);background:var(--acc4);border:1px solid var(--acc);min-width:54px;cursor:pointer;transition:var(--transition)">
+          <span style="font-size:10px;color:var(--acc2);font-weight:600">SAT</span>
+          <span style="font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--acc2)">22</span>
+          <div style="width:5px;height:5px;background:var(--acc);border-radius:50%;margin-top:2px"></div>
+        </div>
+        <div onclick="selectDate(this)" class="date-chip" style="display:flex;flex-direction:column;align-items:center;padding:10px 14px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--brd);min-width:54px;cursor:pointer;transition:var(--transition)">
+          <span style="font-size:10px;color:var(--txt2);font-weight:600">SUN</span>
+          <span style="font-family:var(--font-head);font-size:20px;font-weight:700">23</span>
+        </div>
+        <div onclick="selectDate(this)" class="date-chip" style="display:flex;flex-direction:column;align-items:center;padding:10px 14px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--brd);min-width:54px;cursor:pointer;transition:var(--transition)">
+          <span style="font-size:10px;color:var(--txt2);font-weight:600">MON</span>
+          <span style="font-family:var(--font-head);font-size:20px;font-weight:700">24</span>
+        </div>
+        <div onclick="selectDate(this)" class="date-chip" style="display:flex;flex-direction:column;align-items:center;padding:10px 14px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--brd);min-width:54px;cursor:pointer;transition:var(--transition)">
+          <span style="font-size:10px;color:var(--txt2);font-weight:600">TUE</span>
+          <span style="font-family:var(--font-head);font-size:20px;font-weight:700">25</span>
+        </div>
+        <div onclick="selectDate(this)" class="date-chip" style="display:flex;flex-direction:column;align-items:center;padding:10px 14px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--brd);min-width:54px;cursor:pointer;transition:var(--transition)">
+          <span style="font-size:10px;color:var(--txt2);font-weight:600">WED</span>
+          <span style="font-family:var(--font-head);font-size:20px;font-weight:700">26</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:18px">
+      <div style="font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:10px">SELECT COURT</div>
+      <div style="display:flex;gap:8px">
+        <div class="pill on" onclick="togglePill(this,true)">Court 1</div>
+        <div class="pill" onclick="togglePill(this)">Court 2</div>
+        <div class="pill" onclick="togglePill(this)">Court 3</div>
+        <div class="pill" onclick="togglePill(this)">Court 4</div>
+      </div>
+    </div>
+    <div style="margin-bottom:6px;font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em">MORNING SLOTS 🌅</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+      <div class="slot full">6:00 AM</div>
+      <div class="slot full">7:00 AM</div>
+      <div class="slot" onclick="selectSlot(this)">8:00 AM</div>
+      <div class="slot sel" onclick="selectSlot(this)">9:00 AM</div>
+      <div class="slot" onclick="selectSlot(this)">10:00 AM</div>
+      <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+    </div>
+    <div style="margin-bottom:6px;font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em">AFTERNOON SLOTS 🌞</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+      <div class="slot" onclick="selectSlot(this)">12:00 PM</div>
+      <div class="slot full">1:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">2:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">3:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">4:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">5:00 PM</div>
+    </div>
+    <div style="margin-bottom:6px;font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em">EVENING SLOTS 🌆</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px">
+      <div class="slot full">6:00 PM</div>
+      <div class="slot full">7:00 PM</div>
+      <div class="slot full">8:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">9:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">10:00 PM</div>
+      <div class="slot" onclick="selectSlot(this)">11:00 PM</div>
+    </div>
+    <div style="display:flex;gap:14px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;background:var(--acc4);border:1px solid var(--acc);border-radius:3px"></div><span style="font-size:12px;color:var(--txt2)">Selected</span></div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;background:var(--bg3);border:1px solid var(--brd2);border-radius:3px;opacity:.35"></div><span style="font-size:12px;color:var(--txt2)">Booked</span></div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;background:var(--bg3);border:1px solid var(--brd2);border-radius:3px"></div><span style="font-size:12px;color:var(--txt2)">Available</span></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:14px;font-weight:500">Duration</span>
+        <div style="display:flex;gap:8px">
+          <div class="pill" onclick="togglePill(this)">1 hr</div>
+          <div class="pill on" onclick="togglePill(this,true)">1.5 hrs</div>
+          <div class="pill" onclick="togglePill(this)">2 hrs</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg3);border-radius:var(--r2);padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--brd2)">
+      <div>
+        <div style="font-size:12px;color:var(--txt2)">Total</div>
+        <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--acc2)">₹525 <span style="font-size:12px;color:var(--txt2);font-weight:400">(1.5 hrs)</span></div>
+      </div>
+      <div style="text-align:right;font-size:12px;color:var(--txt2)">
+        <div>Sat, Mar 22</div>
+        <div style="color:var(--txt);font-weight:500">9:00 – 10:30 AM</div>
+      </div>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-confirm')">Continue to Booking →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 09 — BOOKING SUMMARY / CONFIRM
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-confirm">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-slots')">←</div>
+    <div class="hdr-title">Booking Summary 📋</div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+        <div style="font-size:40px">🏸</div>
+        <div>
+          <div style="font-family:var(--font-head);font-size:15px;font-weight:700">Koramangala Sports Complex</div>
+          <div style="font-size:12px;color:var(--txt2)">📍 5th Block, Koramangala</div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <div style="display:grid;gap:9px;margin-top:12px">
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--txt2)">Date</span><span style="font-size:13px;font-weight:500">Sat, Mar 22, 2025</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--txt2)">Time</span><span style="font-size:13px;font-weight:500">9:00 – 10:30 AM</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--txt2)">Court</span><span style="font-size:13px;font-weight:500">Court 1 (Badminton)</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--txt2)">Duration</span><span style="font-size:13px;font-weight:500">1.5 hours</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px">👥 Invite Players (optional)</div>
+      <div style="background:var(--bg4);border:1px dashed var(--brd2);border-radius:var(--r2);padding:13px;text-align:center;cursor:pointer;font-size:13px;color:var(--txt3)">+ Tap to invite friends to this slot</div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:13px">💰 Bill Details</div>
+      <div style="display:grid;gap:9px">
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--txt2)">₹350 × 1.5 hrs</span><span style="font-size:13px">₹525</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--txt2)">Platform fee</span><span style="font-size:13px">₹25</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--grn)">🎟️ FIRST10 applied</span><span style="font-size:13px;color:var(--grn)">– ₹55</span></div>
+        <div class="div"></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:15px;font-weight:600">Total</span><span style="font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--acc2)">₹495</span></div>
+      </div>
+    </div>
+    <div style="background:var(--amb2);border:1px solid rgba(245,158,11,.2);border-radius:var(--r2);padding:13px;margin-bottom:24px;font-size:12px;color:var(--amb)">
+      ℹ️ Free cancellation up to 4 hours before the slot. After that, 50% refund applies.
+    </div>
+    <button class="btn btn-pri" onclick="go('s-payment')">Proceed to Pay ₹495 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 10 — PAYMENT
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-payment">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-confirm')">←</div>
+    <div class="hdr-title">Payment 💳</div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="background:var(--grn2);border:1px solid rgba(16,214,124,.2);border-radius:var(--r2);padding:14px 16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;color:var(--txt2)">Booking Amount</span>
+      <span style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--grn)">₹495</span>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:13px">PAYMENT METHOD</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+      <div class="card card-click" id="pm-upi" onclick="selectPM('upi')" style="display:flex;align-items:center;gap:12px;border-color:var(--acc)">
+        <div style="width:38px;height:38px;background:var(--sky2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">📱</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:500">UPI</div><div style="font-size:12px;color:var(--txt2)">GPay, PhonePe, Paytm</div></div>
+        <div style="width:18px;height:18px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff">✓</div>
+      </div>
+      <div class="card card-click" id="pm-card" onclick="selectPM('card')" style="display:flex;align-items:center;gap:12px">
+        <div style="width:38px;height:38px;background:var(--acc4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">💳</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:500">Card</div><div style="font-size:12px;color:var(--txt2)">Credit / Debit card</div></div>
+      </div>
+      <div class="card card-click" id="pm-netb" onclick="selectPM('netb')" style="display:flex;align-items:center;gap:12px">
+        <div style="width:38px;height:38px;background:var(--acc4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">🏦</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:500">Net Banking</div><div style="font-size:12px;color:var(--txt2)">All major banks</div></div>
+      </div>
+      <div class="card card-click" id="pm-wallet" onclick="selectPM('wallet')" style="display:flex;align-items:center;gap:12px">
+        <div style="width:38px;height:38px;background:var(--grn2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">💰</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:500">SportSpot Wallet</div><div style="font-size:12px;color:var(--grn)">Balance: ₹1,250</div></div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div class="label">UPI ID</div>
+      <div class="input">rahul@okicici</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;background:var(--bg3);border-radius:var(--r2);padding:13px;margin-bottom:24px;border:1px solid var(--brd)">
+      <span style="font-size:18px">🔒</span>
+      <span style="font-size:12px;color:var(--txt2)">All transactions are secured with 256-bit SSL encryption</span>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-success')">Pay ₹495 Securely 🔒</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 11 — BOOKING SUCCESS
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-success" style="justify-content:center;align-items:center">
+  <div style="text-align:center;padding:32px 28px;width:100%;animation:slideUp .4s ease">
+    <div class="success-ring">✅</div>
+    <div style="font-family:var(--font-head);font-size:26px;font-weight:800;margin-bottom:8px">Booking Confirmed!</div>
+    <div style="font-size:14px;color:var(--txt2);margin-bottom:30px">You're all set for a great game 🎉</div>
+    <div class="card" style="text-align:left;margin-bottom:24px">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:13px">
+        <div style="font-size:36px">🏸</div>
+        <div>
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:700">Koramangala Sports Complex</div>
+          <div style="font-size:12px;color:var(--txt2)">Court 1 · Badminton</div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <div style="display:grid;gap:7px;margin-top:11px">
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--txt2)">Date &amp; Time</span><span style="font-size:12px;font-weight:500">Sat, Mar 22 · 9:00 AM</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--txt2)">Booking ID</span><span style="font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--acc2)">#SS2024031</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--txt2)">Amount Paid</span><span style="font-size:12px;font-weight:600;color:var(--grn)">₹495 ✓</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <button class="btn btn-sec" style="font-size:13px;padding:11px">📅 Add to Calendar</button>
+      <button class="btn btn-sec" style="font-size:13px;padding:11px">🗺️ Directions</button>
+    </div>
+    <button class="btn btn-sec" style="margin-bottom:14px;font-size:13px">📤 Share with Friends</button>
+    <button class="btn btn-pri" onclick="go('s-home')">Back to Home 🏠</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 12 — EVENTS HUB
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-events">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div style="padding:0 20px 12px;flex-shrink:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px">
+      <div style="font-family:var(--font-head);font-size:22px;font-weight:800">Events 🎟️</div>
+      <button class="btn btn-pri btn-sm" onclick="go('s-hostevent')">+ Host Event</button>
+    </div>
+    <div class="hscroll" style="padding-bottom:4px">
+      <div class="pill on" onclick="togglePill(this,true)">All Events</div>
+      <div class="pill" onclick="togglePill(this)">🏸 Badminton</div>
+      <div class="pill" onclick="togglePill(this)">⚽ Football</div>
+      <div class="pill" onclick="togglePill(this)">🎾 Tennis</div>
+      <div class="pill" onclick="togglePill(this)">🏊 Swimming</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div onclick="go('s-eventdetail')" class="ev-banner" style="margin-bottom:14px;cursor:pointer;transition:var(--transition)" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">
+      <div class="ev-banner-emoji">🏸</div>
+      <div class="ev-banner-shine"></div>
+      <div style="position:relative;z-index:1">
+        <span class="tag tag-acc" style="margin-bottom:7px">🔥 FEATURED</span>
+        <div style="font-family:var(--font-head);font-size:16px;font-weight:700">Beginner Badminton Invitational</div>
+        <div style="font-size:12px;color:var(--txt2)">📅 Sat, Mar 22 · 7:00 AM · Koramangala</div>
+      </div>
+    </div>
+    <div class="tab-row">
+      <div class="tab-row-item on" onclick="tabRow(this)">Upcoming</div>
+      <div class="tab-row-item" onclick="tabRow(this)">Casual Games</div>
+      <div class="tab-row-item" onclick="tabRow(this)">Tournaments</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card card-click" onclick="go('s-eventdetail')">
+        <div style="display:flex;gap:12px"><div style="font-size:40px;flex-shrink:0">🏸</div><div style="flex:1"><div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Beginner Badminton Invitational</div><div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📅 Sat, Mar 22 · 7:00 AM · Koramangala</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag tag-acc">Free Entry</span><span class="tag tag-grn">12 spots left</span><span class="tag tag-sky">🌱 Beginners</span></div></div></div>
+      </div>
+      <div class="card card-click" onclick="go('s-eventdetail2')">
+        <div style="display:flex;gap:12px"><div style="font-size:40px;flex-shrink:0">⚽</div><div style="flex:1"><div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Weekend Football 5v5</div><div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📅 Sun, Mar 23 · 6:00 PM · HSR Layout</div><div style="display:flex;gap:6px"><span class="tag tag-amb">₹200/person</span><span class="tag tag-red">3 spots left</span></div></div></div>
+      </div>
+      <div class="card card-click" onclick="go('s-eventdetail3')">
+        <div style="display:flex;gap:12px"><div style="font-size:40px;flex-shrink:0">🏏</div><div style="flex:1"><div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Box Cricket T10 League</div><div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📅 Sat–Sun, Mar 29–30 · JP Nagar</div><div style="display:flex;gap:6px"><span class="tag tag-amb">₹500/team</span><span class="tag tag-grn">Open</span></div></div></div>
+      </div>
+      <div class="card card-click" onclick="go('s-eventdetail4')">
+        <div style="display:flex;gap:12px"><div style="font-size:40px;flex-shrink:0">🎾</div><div style="flex:1"><div style="font-family:var(--font-head);font-size:14px;font-weight:600;margin-bottom:2px">Tennis Practice Session</div><div style="font-size:12px;color:var(--txt2);margin-bottom:7px">📅 Mon, Mar 24 · 7:00 AM · Indiranagar</div><div style="display:flex;gap:6px"><span class="tag tag-acc">Free</span><span class="tag tag-sky">Coach-led</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" onclick="go('s-home')"><span class="ti">🏠</span><span class="tl">Home</span></div>
+    <div class="tab" onclick="go('s-explore')"><span class="ti">🔍</span><span class="tl">Explore</span></div>
+    <div class="tab on" onclick="go('s-events')"><span class="ti">🎟️</span><span class="tl">Events</span></div>
+    <div class="tab" onclick="go('s-community')"><span class="ti">👥</span><span class="tl">Community</span></div>
+    <div class="tab" onclick="go('s-bookings')"><span class="ti">📋</span><span class="tl">My Bookings</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 13 — EVENT DETAIL
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-eventdetail">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-events')">←</div>
+    <div class="hdr-title">Event Details</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <div class="icon-btn">♡</div>
+      <div class="icon-btn">⤴</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="ev-banner" style="height:155px;margin-bottom:14px">
+      <div class="ev-banner-emoji">🏸</div>
+      <div class="ev-banner-shine"></div>
+      <div style="position:relative;z-index:1">
+        <span class="tag tag-sky" style="margin-bottom:7px">🌱 BEGINNER FRIENDLY</span>
+        <div style="font-family:var(--font-head);font-size:17px;font-weight:800">Beginner Badminton Invitational 2025</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">DATE &amp; TIME</div><div style="font-size:13px;font-weight:500">Sat, Mar 22</div><div style="font-size:12px;color:var(--acc2)">7:00 AM – 2:00 PM</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">VENUE</div><div style="font-size:13px;font-weight:500">Koramangala</div><div style="font-size:12px;color:var(--acc2)">Sports Complex</div></div>
+      <div class="card" style="padding:11px;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">ENTRY</div><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--grn)">FREE</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:5px">SPOTS</div><div style="font-size:13px;font-weight:600">12 <span style="color:var(--txt2);font-weight:400">of 24</span></div><div class="prog" style="margin-top:5px"><div class="prog-fill" style="width:50%"></div></div></div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">About this Event</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.75">A fun, low-pressure tournament for beginners and casual players. No experience required — just bring your racket and enthusiasm! 🏸 Prizes for top 3 finishers, refreshments included.</div>
+    </div>
+    <div onclick="go('s-community')" class="card card-click" style="margin-bottom:16px;display:flex;gap:12px;align-items:center">
+      <div class="av" style="width:44px;height:44px;background:var(--acc4);color:var(--acc2);font-size:20px;border:1px solid var(--brd3)">🏸</div>
+      <div style="flex:1"><div style="font-size:12px;color:var(--txt2)">Hosted by</div><div style="font-size:14px;font-weight:600">BLR Shuttlers Community</div><div style="font-size:12px;color:var(--txt2)">1.2k members · Verified ✓</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">Follow</button>
+    </div>
+    <div style="margin-bottom:22px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">Who's joining 👥</div>
+      <div style="display:flex;align-items:center">
+        <div class="av" style="width:34px;height:34px;background:var(--acc4);color:var(--acc2);font-size:13px;border:2px solid var(--bg2);margin-right:-8px">R</div>
+        <div class="av" style="width:34px;height:34px;background:var(--sky2);color:var(--sky);font-size:13px;border:2px solid var(--bg2);margin-right:-8px">S</div>
+        <div class="av" style="width:34px;height:34px;background:var(--grn2);color:var(--grn);font-size:13px;border:2px solid var(--bg2);margin-right:-8px">A</div>
+        <div class="av" style="width:34px;height:34px;background:var(--amb2);color:var(--amb);font-size:13px;border:2px solid var(--bg2)">P</div>
+        <span style="font-size:12px;color:var(--txt2);margin-left:14px">+ 8 others registered</span>
+      </div>
+    </div>
+    <button class="btn btn-pri" onclick="showJoinOverlay()" style="margin-bottom:10px">Join Event — Free ✨</button>
+    <button class="btn btn-sec" onclick="go('s-chat')">Community Discussion 💬</button>
+  </div>
+  <!-- Join overlay -->
+  <div class="overlay" id="join-overlay" style="display:none" onclick="hideJoinOverlay()">
+    <div class="overlay-sheet" onclick="event.stopPropagation()">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:44px;margin-bottom:10px">🎉</div>
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;margin-bottom:5px">You're in!</div>
+        <div style="font-size:13px;color:var(--txt2)">Spot reserved for Beginner Badminton Invitational</div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--txt2)">Event</span><span>Sat, Mar 22 · 7:00 AM</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--txt2)">Entry Fee</span><span style="color:var(--grn)">Free ✓</span></div>
+      </div>
+      <button class="btn btn-pri" onclick="hideJoinOverlay();go('s-chat')">Join Event Chat 💬</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 14 — HOST EVENT
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-hostevent">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-events')">←</div>
+    <div class="hdr-title">Host an Event 🎯</div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="display:flex;gap:6px;margin-bottom:22px">
+      <div style="flex:1;height:4px;background:var(--acc);border-radius:2px"></div>
+      <div style="flex:1;height:4px;background:var(--acc);border-radius:2px"></div>
+      <div style="flex:1;height:4px;background:var(--brd2);border-radius:2px"></div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:11px">EVENT TYPE</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill on" onclick="togglePill(this,true)">🏆 Tournament</div>
+        <div class="pill" onclick="togglePill(this)">🤝 Practice</div>
+        <div class="pill" onclick="togglePill(this)">🎮 Casual Game</div>
+        <div class="pill" onclick="togglePill(this)">🎓 Workshop</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:.08em;margin-bottom:11px">SPORT</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill on" onclick="togglePill(this,true)">🏸 Badminton</div>
+        <div class="pill" onclick="togglePill(this)">⚽ Football</div>
+        <div class="pill" onclick="togglePill(this)">🎾 Tennis</div>
+        <div class="pill" onclick="togglePill(this)">🏏 Cricket</div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px"><div class="label">Event Name</div><div class="input">Beginner Badminton Fun Tournament</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div><div class="label">Date</div><div class="input">Mar 22, 2025</div></div>
+      <div><div class="label">Time</div><div class="input">7:00 AM</div></div>
+    </div>
+    <div style="margin-bottom:12px"><div class="label">Venue</div><div class="input" style="color:var(--acc2)">🔍 Search or link a venue…</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div><div class="label">Max Participants</div><div class="input">24</div></div>
+      <div><div class="label">Entry Fee (₹)</div><div class="input">0 (Free)</div></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div class="label" style="margin-bottom:9px">Skill Level</div>
+      <div style="display:flex;gap:8px">
+        <div class="pill on" onclick="togglePill(this,true)">🌱 Beginners</div>
+        <div class="pill" onclick="togglePill(this)">⚡ Intermediate</div>
+        <div class="pill" onclick="togglePill(this)">🔥 All levels</div>
+      </div>
+    </div>
+    <div style="margin-bottom:24px"><div class="label">Description</div><div class="input" style="min-height:82px;line-height:1.65">A friendly tournament for beginners — no experience needed! Prizes for top 3 🏆</div></div>
+    <button class="btn btn-pri" onclick="go('s-events')">Publish Event 🚀</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 15 — COMMUNITY HUB
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-community">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div style="padding:0 20px 12px;flex-shrink:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px">
+      <div style="font-family:var(--font-head);font-size:22px;font-weight:800">Community 👥</div>
+      <button class="btn btn-pri btn-sm">+ Create Group</button>
+    </div>
+    <div class="hscroll" style="padding-bottom:4px">
+      <div class="pill on" onclick="togglePill(this,true)">My Groups</div>
+      <div class="pill" onclick="togglePill(this)">Discover</div>
+      <div class="pill" onclick="togglePill(this)">Near Me</div>
+      <div class="pill" onclick="togglePill(this)">Trending 🔥</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="sec-hdr"><h2>Your Groups</h2></div>
+    <div class="card card-click" onclick="go('s-chat')" style="margin-bottom:10px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="font-size:32px;background:var(--acc4);width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--brd3)">🏸</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600;margin-bottom:2px">BLR Shuttlers</div><div style="font-size:12px;color:var(--txt2)">1.2k members · <span style="color:var(--grn)">Active now 🟢</span></div></div>
+        <div style="background:var(--acc);color:#fff;border-radius:10px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">3</div>
+      </div>
+    </div>
+    <div class="card card-click" style="margin-bottom:20px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="font-size:32px;background:var(--grn2);width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">⚽</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600;margin-bottom:2px">Korama FC Casuals</div><div style="font-size:12px;color:var(--txt2)">843 members · 2 hrs ago</div></div>
+      </div>
+    </div>
+    <div class="sec-hdr"><h2>Suggested for You ✨</h2></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
+      <div class="card card-click"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px;background:var(--sky2);width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏊</div><div style="flex:1"><div style="font-size:14px;font-weight:600">Bangalore Swimmers</div><div style="font-size:12px;color:var(--txt2)">2.3k members</div></div><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">Join</button></div></div>
+      <div class="card card-click"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px;background:var(--amb2);width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏏</div><div style="flex:1"><div style="font-size:14px;font-weight:600">BLR Cricket League</div><div style="font-size:12px;color:var(--txt2)">4.1k members</div></div><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">Join</button></div></div>
+      <div class="card card-click"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px;background:var(--grn2);width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏋️</div><div style="flex:1"><div style="font-size:14px;font-weight:600">Fitness Goals BLR</div><div style="font-size:12px;color:var(--txt2)">987 members</div></div><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">Join</button></div></div>
+    </div>
+    <div class="sec-hdr"><h2>Players Near You 📍</h2><a onclick="go('s-player')">See all</a></div>
+    <div class="hscroll" style="padding-bottom:4px">
+      <div class="card card-click" onclick="go('s-player')" style="min-width:130px;text-align:center;padding:16px">
+        <div class="av" style="width:46px;height:46px;background:var(--acc4);color:var(--acc2);font-size:18px;margin:0 auto 8px;border:1px solid var(--brd3)">S</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Sneha R.</div>
+        <div style="font-size:11px;color:var(--txt2)">🏸 Beginner</div>
+        <div style="font-size:11px;color:var(--txt3)">0.5 km away</div>
+      </div>
+      <div class="card card-click" style="min-width:130px;text-align:center;padding:16px">
+        <div class="av" style="width:46px;height:46px;background:var(--sky2);color:var(--sky);font-size:18px;margin:0 auto 8px">A</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Arjun M.</div>
+        <div style="font-size:11px;color:var(--txt2)">⚽ Intermediate</div>
+        <div style="font-size:11px;color:var(--txt3)">1.2 km</div>
+      </div>
+      <div class="card card-click" style="min-width:130px;text-align:center;padding:16px">
+        <div class="av" style="width:46px;height:46px;background:var(--grn2);color:var(--grn);font-size:18px;margin:0 auto 8px">P</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Priya K.</div>
+        <div style="font-size:11px;color:var(--txt2)">🎾 Beginner</div>
+        <div style="font-size:11px;color:var(--txt3)">1.8 km</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" onclick="go('s-home')"><span class="ti">🏠</span><span class="tl">Home</span></div>
+    <div class="tab" onclick="go('s-explore')"><span class="ti">🔍</span><span class="tl">Explore</span></div>
+    <div class="tab" onclick="go('s-events')"><span class="ti">🎟️</span><span class="tl">Events</span></div>
+    <div class="tab on" onclick="go('s-community')"><span class="ti">👥</span><span class="tl">Community</span></div>
+    <div class="tab" onclick="go('s-bookings')"><span class="ti">📋</span><span class="tl">My Bookings</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 16 — GROUP CHAT
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-chat">
+  <div class="sbar"><span class="sbar-time">9:41</span></div>
+  <div style="padding:0 16px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--brd);flex-shrink:0">
+    <div class="back" onclick="go('s-community')">←</div>
+    <div style="font-size:28px">🏸</div>
+    <div>
+      <div style="font-family:var(--font-head);font-size:15px;font-weight:700">BLR Shuttlers</div>
+      <div style="font-size:11px;color:var(--grn)">🟢 1,247 members · 38 online</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:6px">
+      <div class="icon-btn" style="width:34px;height:34px;border-radius:10px">🔍</div>
+      <div class="icon-btn" style="width:34px;height:34px;border-radius:10px">⋮</div>
+    </div>
+  </div>
+  <div class="sbody" style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+    <div style="background:var(--acc4);border:1px solid var(--brd3);border-radius:var(--r2);padding:11px;margin-bottom:4px">
+      <div style="font-size:10px;font-weight:700;color:var(--acc2);letter-spacing:.08em;margin-bottom:4px">📌 PINNED EVENT</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:2px">Beginner Tourney — Sat Mar 22 🏸</div>
+      <div style="font-size:12px;color:var(--txt2)">12 spots left · Free entry → <span style="color:var(--acc2);cursor:pointer" onclick="go('s-eventdetail')">View event</span></div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--txt3)">Today</div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="av" style="width:30px;height:30px;background:var(--sky2);color:var(--sky);font-size:12px;flex-shrink:0">A</div>
+      <div><div style="font-size:10px;color:var(--txt3);margin-bottom:3px">Arjun</div><div class="bubble bubble-in">Hey! Is anyone joining Saturday's tourney? 🏸</div></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="av" style="width:30px;height:30px;background:var(--grn2);color:var(--grn);font-size:12px;flex-shrink:0">P</div>
+      <div><div style="font-size:10px;color:var(--txt3);margin-bottom:3px">Priya</div><div class="bubble bubble-in">Yes! Already registered 😊 First time playing in a tourney!</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end">
+      <div class="bubble bubble-out">Same! Super nervous but excited 🎉</div>
+      <div style="font-size:10px;color:var(--txt3);margin-top:3px">You · 9:38 AM ✓✓</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="av" style="width:30px;height:30px;background:var(--amb2);color:var(--amb);font-size:12px;flex-shrink:0">S</div>
+      <div><div style="font-size:10px;color:var(--txt3);margin-bottom:3px">Sneha</div><div class="bubble bubble-in">Coach Arjun will be there too — great chance to learn! 🎓</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end">
+      <div class="bubble bubble-out">That's awesome! Anyone carpooling from Indiranagar? 🚗</div>
+      <div style="font-size:10px;color:var(--txt3);margin-top:3px">You · 9:41 AM ✓</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="av" style="width:30px;height:30px;background:var(--sky2);color:var(--sky);font-size:12px;flex-shrink:0">A</div>
+      <div><div style="font-size:10px;color:var(--txt3);margin-bottom:3px">Arjun</div><div class="bubble bubble-in">I am! Meet at 6:30 AM at Metro? 📍</div></div>
+    </div>
+  </div>
+  <div style="padding:10px 16px 14px;border-top:1px solid var(--brd);display:flex;gap:8px;align-items:center;flex-shrink:0;background:var(--bg2)">
+    <div class="icon-btn" style="width:36px;height:36px;border-radius:11px;font-size:16px;flex-shrink:0">📎</div>
+    <div style="flex:1;background:var(--bg3);border:1px solid var(--brd2);border-radius:22px;padding:10px 16px;font-size:13px;color:var(--txt3);cursor:text" onclick="this.style.borderColor='var(--acc)'">Type a message…</div>
+    <div style="width:36px;height:36px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0;transition:var(--transition)" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform=''">➤</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 17 — PLAYER PROFILE
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-player">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-community')">←</div>
+    <div class="hdr-title">Player Profile</div>
+    <div style="margin-left:auto"><div class="icon-btn">⤴</div></div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="text-align:center;margin-bottom:22px">
+      <div class="av" style="width:76px;height:76px;background:var(--sky2);color:var(--sky);font-size:30px;margin:0 auto 13px;border:2px solid rgba(34,211,238,.3)">S</div>
+      <div style="font-family:var(--font-head);font-size:22px;font-weight:800;margin-bottom:5px">Sneha Rao</div>
+      <div style="font-size:13px;color:var(--txt2);margin-bottom:10px">📍 Indiranagar, Bangalore</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <span class="tag tag-acc">🌱 Beginner</span>
+        <span class="tag tag-sky">🏸 Badminton</span>
+        <span class="tag tag-sky">🎾 Tennis</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="text-align:center;background:var(--bg3);border-radius:var(--r2);padding:12px;border:1px solid var(--brd)"><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--acc2)">12</div><div style="font-size:11px;color:var(--txt2)">Games Played</div></div>
+      <div style="text-align:center;background:var(--bg3);border-radius:var(--r2);padding:12px;border:1px solid var(--brd)"><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--grn)">3</div><div style="font-size:11px;color:var(--txt2)">Events</div></div>
+      <div style="text-align:center;background:var(--bg3);border-radius:var(--r2);padding:12px;border:1px solid var(--brd)"><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--amb)">8</div><div style="font-size:11px;color:var(--txt2)">Connections</div></div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">About</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.75">Hi! I'm a beginner looking for practice partners in Indiranagar. Love badminton and trying to improve! 🏸 Also enjoy tennis on weekends.</div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:9px">Plays on 📅</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill" style="cursor:default">🌅 Weekday Mornings</div>
+        <div class="pill" style="cursor:default">🌆 Weekend Evenings</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:22px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">Favourite Venues 📍</div>
+      <div style="font-size:13px;color:var(--txt2)">Koramangala Sports Complex, Indiranagar Lawn Club</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button class="btn btn-pri" onclick="go('s-chat')">Connect 🤝</button>
+      <button class="btn btn-sec" onclick="go('s-chat')">Message 💬</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 18 — MY BOOKINGS
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-bookings">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div style="padding:0 20px 12px;flex-shrink:0">
+    <div style="font-family:var(--font-head);font-size:22px;font-weight:800;margin-bottom:13px">My Activity 📋</div>
+    <div class="tab-row">
+      <div class="tab-row-item on" onclick="tabRow(this)">Bookings</div>
+      <div class="tab-row-item" onclick="tabRow(this)">Events</div>
+      <div class="tab-row-item" onclick="tabRow(this)">History</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="sec-hdr"><h2>Upcoming ⚡</h2></div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--grn)">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:13px">
+        <div style="font-size:38px">🏸</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:2px">Koramangala Sports Complex</div>
+          <div style="font-size:12px;color:var(--txt2);margin-bottom:4px">Court 1 · Badminton</div>
+          <div style="font-size:12px;color:var(--acc2);font-weight:500">📅 Sat, Mar 22 · 9:00 AM</div>
+        </div>
+        <span class="tag tag-grn">Confirmed ✓</span>
+      </div>
+      <div class="div"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px">
+        <button class="btn btn-sec btn-sm" style="width:100%">🗺️ Directions</button>
+        <button class="btn btn-sm" style="width:100%;color:var(--red);border:1px solid rgba(244,63,94,.3);background:transparent;cursor:pointer;border-radius:10px;font-size:13px;font-family:var(--font-body)">Cancel</button>
+      </div>
+    </div>
+    <div class="sec-hdr" style="margin-top:20px"><h2>Recent 📅</h2></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
+      <div class="card" style="opacity:.85">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+          <div style="font-size:34px">🎾</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600">Indiranagar Lawn Club</div><div style="font-size:12px;color:var(--txt2)">Mar 18 · 7:00 AM · 1 hr</div></div>
+          <span class="tag tag-sky">Completed</span>
+        </div>
+        <div style="font-size:12px;color:var(--txt2);margin-bottom:7px">Rate your experience</div>
+        <div style="display:flex;gap:3px" id="stars-row">
+          <span style="font-size:22px;cursor:pointer;transition:var(--transition)" onclick="rateStar(1)" onmouseover="hoverStar(1)" onmouseout="resetStars()">⭐</span>
+          <span style="font-size:22px;cursor:pointer;transition:var(--transition)" onclick="rateStar(2)" onmouseover="hoverStar(2)" onmouseout="resetStars()">⭐</span>
+          <span style="font-size:22px;cursor:pointer;transition:var(--transition)" onclick="rateStar(3)" onmouseover="hoverStar(3)" onmouseout="resetStars()">⭐</span>
+          <span style="font-size:22px;cursor:pointer;transition:var(--transition)" onclick="rateStar(4)" onmouseover="hoverStar(4)" onmouseout="resetStars()">⭐</span>
+          <span style="font-size:22px;cursor:pointer;transition:var(--transition);opacity:.3" onclick="rateStar(5)" onmouseover="hoverStar(5)" onmouseout="resetStars()">⭐</span>
+        </div>
+      </div>
+      <div class="card" style="opacity:.7">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="font-size:34px">🏸</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600">Koramangala Sports</div><div style="font-size:12px;color:var(--txt2)">Mar 15 · 8:00 AM · 2 hrs</div></div>
+          <span class="tag tag-sky">Completed</span>
+        </div>
+      </div>
+    </div>
+    <div class="wallet-card">
+      <div style="font-size:12px;color:var(--txt2);margin-bottom:5px">SportSpot Wallet 💰</div>
+      <div style="font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--acc2);margin-bottom:7px">₹1,250</div>
+      <div style="font-size:12px;color:var(--txt2)">Earned from 5 bookings · Valid till Dec 2025</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab" onclick="go('s-home')"><span class="ti">🏠</span><span class="tl">Home</span></div>
+    <div class="tab" onclick="go('s-explore')"><span class="ti">🔍</span><span class="tl">Explore</span></div>
+    <div class="tab" onclick="go('s-events')"><span class="ti">🎟️</span><span class="tl">Events</span></div>
+    <div class="tab" onclick="go('s-community')"><span class="ti">👥</span><span class="tl">Community</span></div>
+    <div class="tab on" onclick="go('s-bookings')"><span class="ti">📋</span><span class="tl">My Bookings</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 19 — TRAINER DISCOVERY
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-trainers">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-venue')">←</div>
+    <div class="hdr-title">Find Trainers 🎓</div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="background:var(--bg3);border:1px solid var(--brd2);border-radius:var(--r2);padding:11px 15px;display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:text">
+      <span>🔍</span><span style="font-size:14px;color:var(--txt3)">Search trainers by sport or name…</span>
+    </div>
+    <div class="hscroll" style="margin-bottom:20px">
+      <div class="pill on" onclick="togglePill(this,true)">🏸 Badminton</div>
+      <div class="pill" onclick="togglePill(this)">⚽ Football</div>
+      <div class="pill" onclick="togglePill(this)">🎾 Tennis</div>
+      <div class="pill" onclick="togglePill(this)">🏊 Swimming</div>
+      <div class="pill" onclick="togglePill(this)">🏋️ Gym</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
+          <div class="av" style="width:54px;height:54px;background:var(--acc4);color:var(--acc2);font-size:18px;font-weight:700;border:1px solid var(--brd3);flex-shrink:0">AK</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:15px;font-weight:700">Arjun Kumar</div>
+              <span style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--acc2)">₹800/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:5px">🏸 Badminton Coach · 8 yrs exp</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="stars">★★★★★</span>
+              <span style="font-size:12px;font-weight:600">4.9</span>
+              <span style="font-size:12px;color:var(--txt3)">(87)</span>
+              <span class="tag tag-grn" style="font-size:10px">Verified ✓</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div class="pill" style="cursor:default;font-size:11px">🌱 Beginners</div>
+          <div class="pill" style="cursor:default;font-size:11px">📍 Koramangala</div>
+          <div class="pill" style="cursor:default;font-size:11px">🏢 At venue</div>
+        </div>
+        <button class="btn btn-pri" style="font-size:13px;padding:11px">Book a Trial Session — ₹400</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
+          <div class="av" style="width:54px;height:54px;background:var(--sky2);color:var(--sky);font-size:18px;font-weight:700;flex-shrink:0">MR</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:15px;font-weight:700">Meera Rao</div>
+              <span style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--acc2)">₹600/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:5px">🏸 Badminton Coach · 5 yrs exp</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="stars">★★★★☆</span>
+              <span style="font-size:12px;font-weight:600">4.7</span>
+              <span style="font-size:12px;color:var(--txt3)">(54)</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div class="pill" style="cursor:default;font-size:11px">🌱 Beginners</div>
+          <div class="pill" style="cursor:default;font-size:11px">📍 Indiranagar</div>
+          <div class="pill" style="cursor:default;font-size:11px">🏠 Home visits</div>
+        </div>
+        <button class="btn btn-pri" style="font-size:13px;padding:11px">Book a Trial Session — ₹300</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
+          <div class="av" style="width:54px;height:54px;background:var(--amb2);color:var(--amb);font-size:18px;font-weight:700;flex-shrink:0">VK</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div style="font-family:var(--font-head);font-size:15px;font-weight:700">Vikram K.</div>
+              <span style="font-family:var(--font-head);font-size:14px;font-weight:800;color:var(--acc2)">₹1000/hr</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:5px">🏸 Ex-National Player · 12 yrs exp</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="stars">★★★★★</span>
+              <span style="font-size:12px;font-weight:600">5.0</span>
+              <span style="font-size:12px;color:var(--txt3)">(31)</span>
+              <span class="tag tag-amb" style="font-size:10px">Elite ⭐</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div class="pill" style="cursor:default;font-size:11px">⚡ All levels</div>
+          <div class="pill" style="cursor:default;font-size:11px">📍 Whitefield</div>
+        </div>
+        <button class="btn btn-pri" style="font-size:13px;padding:11px">Book a Trial Session — ₹500</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 20 — NO SLOTS EDGE CASE
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-noSlots">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-explore')">←</div>
+    <div class="hdr-title">Availability</div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div style="background:var(--red2);border:1px solid rgba(244,63,94,.2);border-radius:var(--r);padding:24px;text-align:center;margin-bottom:16px">
+      <div style="font-size:52px;margin-bottom:12px;animation:popIn .4s ease">😓</div>
+      <div style="font-family:var(--font-head);font-size:18px;font-weight:800;margin-bottom:7px">All slots are full!</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.7">No slots available at HSR Aquatic Centre on Saturday, Mar 22.</div>
+    </div>
+    <div style="background:var(--amb2);border:1px solid rgba(245,158,11,.2);border-radius:var(--r);padding:16px;margin-bottom:18px">
+      <div style="font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:7px">⚡ Join Waitlist</div>
+      <div style="font-size:13px;color:var(--txt2);margin-bottom:13px">Get instant notification if a slot opens. 3 people ahead of you.</div>
+      <button class="btn btn-sec" style="width:100%;color:var(--amb);border-color:rgba(245,158,11,.4);font-size:13px">🔔 Join Waitlist (3rd in line)</button>
+    </div>
+    <div style="font-size:14px;font-weight:600;margin-bottom:12px">Available Alternatives Nearby 📍</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+      <div class="card card-click" onclick="go('s-slots')" style="border-color:rgba(16,214,124,.2)">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="font-size:30px">🏊</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">Indiranagar Pool</div><div style="font-size:12px;color:var(--txt2)">📍 1.2 km · ₹300/hr</div></div>
+          <span class="tag tag-grn">5 slots open</span>
+        </div>
+      </div>
+      <div class="card card-click" onclick="go('s-slots')" style="border-color:rgba(16,214,124,.2)">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="font-size:30px">🏊</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">Koramangala Aquatics</div><div style="font-size:12px;color:var(--txt2)">📍 3.8 km · ₹250/hr</div></div>
+          <span class="tag tag-grn">8 slots open</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:22px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:11px">Next available at this venue 📅</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="slot sel" style="padding:9px 14px;font-size:12px;width:auto" onclick="go('s-slots')">Sun 9 AM</div>
+        <div class="slot" style="padding:9px 14px;font-size:12px;width:auto" onclick="go('s-slots')">Sun 11 AM</div>
+        <div class="slot" style="padding:9px 14px;font-size:12px;width:auto" onclick="go('s-slots')">Mon 7 AM</div>
+        <div class="slot" style="padding:9px 14px;font-size:12px;width:auto" onclick="go('s-slots')">Mon 9 AM</div>
+      </div>
+    </div>
+    <button class="btn btn-pri" onclick="go('s-slots')">See Sunday's Available Slots →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EVENT DETAIL 2 — FOOTBALL 5v5
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-eventdetail2">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-events')">←</div>
+    <div class="hdr-title">Event Details</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <div class="icon-btn">♡</div><div class="icon-btn">⤴</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="ev-banner" style="height:155px;margin-bottom:14px;background:linear-gradient(135deg,#0e200e,#0e180e)">
+      <div class="ev-banner-emoji">⚽</div>
+      <div class="ev-banner-shine" style="background:radial-gradient(circle,rgba(16,214,124,.2),transparent 70%)"></div>
+      <div style="position:relative;z-index:1">
+        <span class="tag tag-red" style="margin-bottom:7px">🔥 3 SPOTS LEFT</span>
+        <div style="font-family:var(--font-head);font-size:17px;font-weight:800">Weekend Football 5v5</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">DATE &amp; TIME</div><div style="font-size:13px;font-weight:500">Sun, Mar 23</div><div style="font-size:12px;color:var(--acc2)">6:00 PM – 8:00 PM</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">VENUE</div><div style="font-size:13px;font-weight:500">HSR Layout</div><div style="font-size:12px;color:var(--acc2)">Football Ground</div></div>
+      <div class="card" style="padding:11px;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">ENTRY</div><div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--amb)">₹200</div><div style="font-size:10px;color:var(--txt2)">per person</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:5px">SPOTS</div><div style="font-size:13px;font-weight:600">3 <span style="color:var(--txt2);font-weight:400">of 10</span></div><div class="prog" style="margin-top:5px"><div class="prog-fill" style="width:70%;background:linear-gradient(90deg,var(--red),#ff8a8a)"></div></div></div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">About this Event</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.75">A casual 5v5 football match at the HSR Layout ground ⚽ All skill levels welcome. Teams will be formed on arrival. Bring your football boots!</div>
+    </div>
+    <div class="card" style="margin-bottom:16px;display:flex;gap:12px;align-items:center">
+      <div class="av" style="width:44px;height:44px;background:var(--grn2);color:var(--grn);font-size:20px;border:1px solid rgba(16,214,124,.3)">⚽</div>
+      <div style="flex:1"><div style="font-size:12px;color:var(--txt2)">Hosted by</div><div style="font-size:14px;font-weight:600">Korama FC Casuals</div><div style="font-size:12px;color:var(--txt2)">843 members · Verified ✓</div></div>
+      <button class="btn btn-ghost btn-sm">Follow</button>
+    </div>
+    <div style="background:var(--red2);border:1px solid rgba(244,63,94,.2);border-radius:var(--r2);padding:12px;margin-bottom:20px;font-size:12px;color:var(--red)">⚠️ Only 3 spots left! Register quickly before it fills up.</div>
+    <button class="btn btn-pri" style="margin-bottom:10px" onclick="showJoinOverlay2()">Join Event — ₹200 ⚡</button>
+    <button class="btn btn-sec" onclick="go('s-chat')">Community Discussion 💬</button>
+  </div>
+  <div class="overlay" id="join-overlay2" style="display:none" onclick="hideJoinOverlay2()">
+    <div class="overlay-sheet" onclick="event.stopPropagation()">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:44px;margin-bottom:10px">⚽</div>
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;margin-bottom:5px">Spot Reserved!</div>
+        <div style="font-size:13px;color:var(--txt2)">You're in for Weekend Football 5v5</div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--txt2)">Event</span><span>Sun, Mar 23 · 6:00 PM</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--txt2)">Entry Fee</span><span style="color:var(--amb)">₹200 (pay at venue)</span></div>
+      </div>
+      <button class="btn btn-pri" onclick="hideJoinOverlay2();go('s-chat')">Join Event Chat 💬</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EVENT DETAIL 3 — BOX CRICKET T10
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-eventdetail3">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-events')">←</div>
+    <div class="hdr-title">Event Details</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <div class="icon-btn">♡</div><div class="icon-btn">⤴</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="ev-banner" style="height:155px;margin-bottom:14px;background:linear-gradient(135deg,#1a1000,#0e1800)">
+      <div class="ev-banner-emoji">🏏</div>
+      <div class="ev-banner-shine" style="background:radial-gradient(circle,rgba(245,158,11,.2),transparent 70%)"></div>
+      <div style="position:relative;z-index:1">
+        <span class="tag tag-amb" style="margin-bottom:7px">🏆 TOURNAMENT</span>
+        <div style="font-family:var(--font-head);font-size:17px;font-weight:800">Box Cricket T10 League</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">DATE &amp; TIME</div><div style="font-size:13px;font-weight:500">Mar 29–30</div><div style="font-size:12px;color:var(--acc2)">7:00 AM – 6:00 PM</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">VENUE</div><div style="font-size:13px;font-weight:500">JP Nagar</div><div style="font-size:12px;color:var(--acc2)">Box Cricket Arena</div></div>
+      <div class="card" style="padding:11px;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">ENTRY</div><div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--amb)">₹500</div><div style="font-size:10px;color:var(--txt2)">per team</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:5px">TEAMS</div><div style="font-size:13px;font-weight:600">8 <span style="color:var(--txt2);font-weight:400">of 16</span></div><div class="prog" style="margin-top:5px"><div class="prog-fill" style="width:50%"></div></div></div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">About this Event</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.75">A 2-day T10 box cricket tournament for teams of 8. Cash prizes for top 3 teams 🏆 Register as a full team. Format: group stage + knockouts. Trophies for winners!</div>
+    </div>
+    <div style="background:var(--amb2);border:1px solid rgba(245,158,11,.2);border-radius:var(--r2);padding:12px;margin-bottom:16px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:5px">🏆 Prize Pool</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="tag tag-amb">🥇 1st: ₹5,000</span>
+        <span class="tag tag-amb">🥈 2nd: ₹3,000</span>
+        <span class="tag tag-amb">🥉 3rd: ₹1,500</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px;display:flex;gap:12px;align-items:center">
+      <div class="av" style="width:44px;height:44px;background:var(--amb2);color:var(--amb);font-size:20px;border:1px solid rgba(245,158,11,.3)">🏏</div>
+      <div style="flex:1"><div style="font-size:12px;color:var(--txt2)">Hosted by</div><div style="font-size:14px;font-weight:600">BLR Cricket League</div><div style="font-size:12px;color:var(--txt2)">4.1k members · Verified ✓</div></div>
+      <button class="btn btn-ghost btn-sm">Follow</button>
+    </div>
+    <button class="btn btn-pri" style="margin-bottom:10px" onclick="go('s-events')">Register Team — ₹500 🏏</button>
+    <button class="btn btn-sec" onclick="go('s-chat')">Community Discussion 💬</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EVENT DETAIL 4 — TENNIS PRACTICE
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-eventdetail4">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+  <div class="hdr">
+    <div class="back" onclick="go('s-events')">←</div>
+    <div class="hdr-title">Event Details</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <div class="icon-btn">♡</div><div class="icon-btn">⤴</div>
+    </div>
+  </div>
+  <div class="sbody pad" style="padding-bottom:24px">
+    <div class="ev-banner" style="height:155px;margin-bottom:14px;background:linear-gradient(135deg,#00141a,#00101a)">
+      <div class="ev-banner-emoji">🎾</div>
+      <div class="ev-banner-shine" style="background:radial-gradient(circle,rgba(34,211,238,.2),transparent 70%)"></div>
+      <div style="position:relative;z-index:1">
+        <span class="tag tag-sky" style="margin-bottom:7px">🎓 COACH-LED</span>
+        <div style="font-family:var(--font-head);font-size:17px;font-weight:800">Tennis Practice Session</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">DATE &amp; TIME</div><div style="font-size:13px;font-weight:500">Mon, Mar 24</div><div style="font-size:12px;color:var(--acc2)">7:00 AM – 9:00 AM</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">VENUE</div><div style="font-size:13px;font-weight:500">Indiranagar</div><div style="font-size:12px;color:var(--acc2)">Lawn Club Court 2</div></div>
+      <div class="card" style="padding:11px;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:3px">ENTRY</div><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--grn)">FREE</div></div>
+      <div class="card" style="padding:11px"><div style="font-size:10px;font-weight:700;color:var(--txt3);letter-spacing:.06em;margin-bottom:5px">SPOTS</div><div style="font-size:13px;font-weight:600">6 <span style="color:var(--txt2);font-weight:400">of 8</span></div><div class="prog" style="margin-top:5px"><div class="prog-fill" style="width:25%"></div></div></div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">About this Event</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.75">A morning practice session led by Coach Meera Rao 🎾 Ideal for beginners and intermediates looking to improve their game. Rackets available for rent. Bring your own water.</div>
+    </div>
+    <div onclick="go('s-trainers')" class="card card-click card-acc" style="margin-bottom:16px;display:flex;gap:12px;align-items:center">
+      <div class="av" style="width:44px;height:44px;background:var(--sky2);color:var(--sky);font-size:20px;border:1px solid rgba(34,211,238,.3)">MR</div>
+      <div style="flex:1"><div style="font-size:12px;color:var(--txt2)">Session Coach</div><div style="font-size:14px;font-weight:600">Meera Rao</div><div style="font-size:12px;color:var(--txt2)">🎾 Coach · ★4.7 · 5 yrs exp</div></div>
+      <div class="btn btn-ghost btn-sm">View Profile</div>
+    </div>
+    <button class="btn btn-pri" style="margin-bottom:10px" onclick="showJoinOverlay4()">Join Session — Free ✨</button>
+    <button class="btn btn-sec" onclick="go('s-chat')">Community Discussion 💬</button>
+  </div>
+  <div class="overlay" id="join-overlay4" style="display:none" onclick="hideJoinOverlay4()">
+    <div class="overlay-sheet" onclick="event.stopPropagation()">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:44px;margin-bottom:10px">🎾</div>
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;margin-bottom:5px">See you on court!</div>
+        <div style="font-size:13px;color:var(--txt2)">You're registered for Monday Tennis Practice</div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--txt2)">Date</span><span>Mon, Mar 24 · 7:00 AM</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--txt2)">Entry</span><span style="color:var(--grn)">Free ✓</span></div>
+      </div>
+      <button class="btn btn-pri" onclick="hideJoinOverlay4();go('s-events')">Back to Events 🎟️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCRIPTS ══ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── NAVIGATION ──
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  var t = document.getElementById(id);
+  if (t) t.classList.add('active');
+  // scroll screens to top
+  var sb = t && t.querySelector('.sbody');
+  if (sb) sb.scrollTop = 0;
+}
+
+// ── PILL TOGGLE ──
+function togglePill(el, exclusive) {
+  if (exclusive) {
+    var parent = el.parentNode;
+    parent.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+  }
+  el.classList.toggle('on');
+}
+
+// ── SLOT PICKER ──
+function selectSlot(el) {
+  if (el.classList.contains('full')) return;
+  var screen = el.closest('.screen');
+  var container = screen || el.parentNode;
+  container.querySelectorAll('.slot').forEach(function(s) { s.classList.remove('sel'); });
+  el.classList.add('sel');
+}
+
+// ── DATE CHIP ──
+function selectDate(el) {
+  document.querySelectorAll('.date-chip').forEach(d => {
+    d.style.background = 'var(--bg3)';
+    d.style.borderColor = 'var(--brd)';
+    d.querySelectorAll('span').forEach(s => {
+      s.style.color = s.style.color === 'rgb(167, 139, 250)' ? '' : '';
+    });
+    d.classList.remove('on');
+  });
+  el.style.background = 'var(--acc4)';
+  el.style.borderColor = 'var(--acc)';
+}
+
+// ── PAYMENT METHOD SELECTION ──
+function selectPM(id) {
+  ['pm-upi','pm-card','pm-netb','pm-wallet'].forEach(pid => {
+    var el = document.getElementById(pid);
+    if (el) {
+      el.style.borderColor = '';
+      var tick = el.querySelector('div[style*="background:var(--acc)"]');
+      if (tick) tick.remove();
+    }
+  });
+  var selected = document.getElementById('pm-' + id);
+  if (selected) {
+    selected.style.borderColor = 'var(--acc)';
+    var tick = document.createElement('div');
+    tick.style.cssText = 'width:18px;height:18px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;flex-shrink:0';
+    tick.textContent = '✓';
+    selected.appendChild(tick);
+  }
+}
+
+// ── FAVOURITE ──
+var faved = false;
+function toggleFav() {
+  faved = !faved;
+  document.getElementById('fav-btn').textContent = faved ? '❤️' : '♡';
+}
+
+// ── JOIN OVERLAY ──
+function showJoinOverlay() {
+  document.getElementById('join-overlay').style.display = 'flex';
+}
+function hideJoinOverlay() {
+  document.getElementById('join-overlay').style.display = 'none';
+}
+
+// ── RATING STARS ──
+var currentRating = 4;
+function rateStar(n) {
+  currentRating = n;
+  updateStars(n, true);
+}
+function hoverStar(n) {
+  updateStars(n, false);
+}
+function resetStars() {
+  updateStars(currentRating, true);
+}
+function updateStars(n, permanent) {
+  var row = document.getElementById('stars-row');
+  if (!row) return;
+  var stars = row.children;
+  for (var i = 0; i < stars.length; i++) {
+    stars[i].style.opacity = i < n ? '1' : '0.25';
+    stars[i].style.transform = i < n ? 'scale(1.1)' : 'scale(1)';
+  }
+}
+updateStars(4, true);
+
+// ── TAB ROW ──
+function tabRow(el) {
+  var parent = el.parentNode;
+  parent.querySelectorAll('.tab-row-item').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ── SPORT CHIP TOGGLE ──
+// Single delegated listener — works for ALL sport chips on every screen.
+// Uses capture=false (default) so it fires after any navigation clicks settle.
+document.addEventListener('click', function(e) {
+  var chip = e.target.closest('.sport-chip');
+  if (!chip) return;
+  chip.classList.toggle('on');
+});
+
+// ── JOIN OVERLAYS for extra event screens ──
+function showJoinOverlay2() {
+  var el = document.getElementById('join-overlay2');
+  if (el) el.style.display = 'flex';
+}
+function hideJoinOverlay2() {
+  var el = document.getElementById('join-overlay2');
+  if (el) el.style.display = 'none';
+}
+function showJoinOverlay4() {
+  var el = document.getElementById('join-overlay4');
+  if (el) el.style.display = 'flex';
+}
+function hideJoinOverlay4() {
+  var el = document.getElementById('join-overlay4');
+  if (el) el.style.display = 'none';
+}
+
+// ── FIX selectSlot — scope to the active screen only ──
+// Override the previous definition to avoid cross-screen interference.
+function selectSlot(el) {
+  if (el.classList.contains('full')) return;
+  // find the parent screen and clear only its slots
+  var screen = el.closest('.screen');
+  if (screen) {
+    screen.querySelectorAll('.slot').forEach(function(s) { s.classList.remove('sel'); });
+  }
+  el.classList.add('sel');
+}
+
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 21 — MY PROFILE
+═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="s-profile">
+  <div class="sbar"><span class="sbar-time">9:41</span><span class="sbar-r">●●● 🔋</span></div>
+
+  <!-- Header -->
+  <div style="padding:0 20px 0;display:flex;align-items:center;gap:12px;flex-shrink:0">
+    <div class="back" onclick="go('s-home')">←</div>
+    <div style="font-family:var(--font-head);font-size:18px;font-weight:700">My Profile</div>
+    <div class="icon-btn" style="margin-left:auto" onclick="alert('Edit profile — coming soon!')">✏️</div>
+  </div>
+
+  <div class="sbody pad" style="padding-bottom:32px">
+
+    <!-- ── Avatar + name block ── -->
+    <div style="text-align:center;padding:24px 0 20px">
+      <div style="position:relative;display:inline-block;margin-bottom:14px">
+        <div class="av" style="width:84px;height:84px;background:linear-gradient(135deg,var(--acc4),rgba(34,211,238,.15));color:var(--acc2);font-family:var(--font-head);font-size:32px;font-weight:800;border:2px solid var(--brd3);margin:0 auto">R</div>
+        <div style="position:absolute;bottom:2px;right:2px;width:20px;height:20px;background:var(--grn);border-radius:50%;border:2px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-size:9px">●</div>
+      </div>
+      <div style="font-family:var(--font-head);font-size:22px;font-weight:800;margin-bottom:4px">Rahul Sharma</div>
+      <div style="font-size:13px;color:var(--txt2);margin-bottom:10px">📍 Indiranagar, Bangalore</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <span class="tag tag-acc">🌱 Beginner</span>
+        <span class="tag tag-sky">🏸 Badminton</span>
+        <span class="tag tag-sky">🏊 Swimming</span>
+        <span class="tag tag-acc">🏏 Cricket</span>
+        <span class="tag tag-acc">🏋️ Gym</span>
+      </div>
+    </div>
+
+    <!-- ── Stats row ── -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:20px">
+      <div style="text-align:center;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);padding:12px 6px">
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--acc2)">18</div>
+        <div style="font-size:10px;color:var(--txt2);margin-top:2px">Games</div>
+      </div>
+      <div style="text-align:center;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);padding:12px 6px">
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--grn)">5</div>
+        <div style="font-size:10px;color:var(--txt2);margin-top:2px">Events</div>
+      </div>
+      <div style="text-align:center;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);padding:12px 6px">
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--amb)">12</div>
+        <div style="font-size:10px;color:var(--txt2);margin-top:2px">Friends</div>
+      </div>
+      <div style="text-align:center;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);padding:12px 6px">
+        <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--sky)">4.8</div>
+        <div style="font-size:10px;color:var(--txt2);margin-top:2px">Rating</div>
+      </div>
+    </div>
+
+    <!-- ── Wallet card ── -->
+    <div class="wallet-card" style="margin-bottom:16px;display:flex;align-items:center;gap:14px">
+      <div>
+        <div style="font-size:11px;color:var(--txt2);margin-bottom:3px">SportSpot Wallet 💰</div>
+        <div style="font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--acc2)">₹1,250</div>
+        <div style="font-size:11px;color:var(--txt3)">Valid till Dec 2025</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto;white-space:nowrap">Add Money</button>
+    </div>
+
+    <!-- ── About ── -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:600">About Me</div>
+        <span style="font-size:12px;color:var(--acc2);cursor:pointer">Edit</span>
+      </div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.75">Weekend warrior based in Indiranagar 🏸 Badminton is my go-to. Also swimming laps at HSR Aquatics on weekday mornings. Always looking for practice partners!</div>
+    </div>
+
+    <!-- ── Plays on / at ── -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px">Availability 📅</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="pill" style="cursor:default">🌅 Weekday Mornings</div>
+        <div class="pill" style="cursor:default">🌆 Weekend Evenings</div>
+        <div class="pill" style="cursor:default">☀️ Sunday All-Day</div>
+      </div>
+    </div>
+
+    <!-- ── Favourite venues ── -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px">Favourite Venues ❤️</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px" onclick="go('s-venue')" style="cursor:pointer">
+          <div style="font-size:22px">🏸</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500">Koramangala Sports Complex</div>
+            <div style="font-size:11px;color:var(--txt2)">📍 2.1 km · Badminton</div>
+          </div>
+          <span class="tag tag-grn" style="font-size:10px">Open</span>
+        </div>
+        <div class="div" style="margin:4px 0"></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">🏊</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500">HSR Aquatic Centre</div>
+            <div style="font-size:11px;color:var(--txt2)">📍 3.5 km · Swimming</div>
+          </div>
+          <span class="tag tag-amb" style="font-size:10px">Opens 6am</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Achievements ── -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px">Achievements 🏅</div>
+      <div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:70px;text-align:center">
+          <div style="font-size:28px;background:var(--amb2);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,158,11,.3)">🏸</div>
+          <div style="font-size:10px;color:var(--txt2);line-height:1.3">First<br>Booking</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:70px;text-align:center">
+          <div style="font-size:28px;background:var(--acc4);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--brd3)">🎟️</div>
+          <div style="font-size:10px;color:var(--txt2);line-height:1.3">Event<br>Joiner</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:70px;text-align:center">
+          <div style="font-size:28px;background:var(--grn2);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,214,124,.2)">👥</div>
+          <div style="font-size:10px;color:var(--txt2);line-height:1.3">Community<br>Builder</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:70px;text-align:center;opacity:.35">
+          <div style="font-size:28px;background:var(--bg4);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--brd)">🔒</div>
+          <div style="font-size:10px;color:var(--txt2);line-height:1.3">5-Game<br>Streak</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:70px;text-align:center;opacity:.35">
+          <div style="font-size:28px;background:var(--bg4);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--brd)">🔒</div>
+          <div style="font-size:10px;color:var(--txt2);line-height:1.3">Top<br>Rated</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Account settings ── -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px">Account ⚙️</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--brd);cursor:pointer" onclick="" onmouseover="this.style.color='var(--acc2)'" onmouseout="this.style.color=''">
+          <span style="font-size:18px">🔔</span>
+          <span style="font-size:13px;flex:1">Notifications</span>
+          <span style="font-size:12px;color:var(--txt3)">On ›</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--brd);cursor:pointer" onmouseover="this.style.color='var(--acc2)'" onmouseout="this.style.color=''">
+          <span style="font-size:18px">🔒</span>
+          <span style="font-size:13px;flex:1">Privacy Settings</span>
+          <span style="font-size:12px;color:var(--txt3)">›</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--brd);cursor:pointer" onmouseover="this.style.color='var(--acc2)'" onmouseout="this.style.color=''">
+          <span style="font-size:18px">💳</span>
+          <span style="font-size:13px;flex:1">Payment Methods</span>
+          <span style="font-size:12px;color:var(--txt3)">›</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--brd);cursor:pointer" onmouseover="this.style.color='var(--acc2)'" onmouseout="this.style.color=''">
+          <span style="font-size:18px">🎓</span>
+          <span style="font-size:13px;flex:1">Become a Trainer</span>
+          <span style="font-size:12px;color:var(--acc2)">Apply ›</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer" onmouseover="this.style.color='var(--acc2)'" onmouseout="this.style.color=''">
+          <span style="font-size:18px">📋</span>
+          <span style="font-size:13px;flex:1">List Your Venue</span>
+          <span style="font-size:12px;color:var(--acc2)">Register ›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Sign out ── -->
+    <button class="btn btn-sec" style="color:var(--red);border-color:rgba(244,63,94,.3)" onclick="go('s-splash')">Sign Out</button>
+
+  </div>
+</div>
+
+</div>
+</body>
+</html>
